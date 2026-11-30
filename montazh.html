@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>За кадром — монтаж у DaVinci Resolve</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg:#0e0b0d; --card:#1a1013; --line:#3a1b22; --text:#f4f1ee; --muted:#b3a9a9; --red:#e0182d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(ellipse at 50% 0%, #2c0a12 0%, var(--bg) 60%) fixed; color:var(--text);
+         font:16px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:22px 18px 60px; }
+  nav a { color:var(--muted); font-size:14px; text-decoration:none; }
+  header { border-left:4px solid var(--red); padding-left:14px; margin:14px 0 22px; }
+  h1 { font-size:32px; line-height:1.1; margin:4px 0; font-weight:900; }
+  h2 { font-size:19px; margin:30px 0 8px; }
+  h2::after { content:""; display:block; width:48px; height:3px; background:var(--red); margin-top:6px; }
+  .muted { color:var(--muted); font-size:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:10px 0; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; padding:1px 8px; border-radius:20px; margin-left:6px; white-space:nowrap; }
+  .have { background:#16351f; color:#9be3ae; } .rent { background:#3a1b22; color:#ffb3bc; } .buy { background:#3a3016; color:#f2d68a; }
+  ul.check { list-style:none; padding:0; margin:0; }
+  ul.check label { display:flex; gap:12px; align-items:flex-start; cursor:pointer; padding:7px 4px; border-radius:6px; }
+  ul.check label:hover { background:#1f1216; }
+  ul.check input { width:22px; height:22px; margin:1px 0 0; accent-color:var(--red); flex:none; cursor:pointer; }
+  ul.check label:has(input:checked) { color:var(--muted); text-decoration:line-through; }
+  .note { font-size:14px; color:var(--muted); display:block; text-decoration:none; }
+  .bar { position:sticky; top:0; z-index:2; background:#140a0dee; border-bottom:1px solid var(--line); padding:8px 0; margin:0 -18px; padding-left:18px; padding-right:18px; display:flex; justify-content:space-between; align-items:center; font-size:14px; }
+  .progress { flex:1; height:6px; background:var(--line); border-radius:6px; margin:0 12px; overflow:hidden; }
+  .progress i { display:block; height:100%; width:0; background:var(--red); transition:width .2s; }
+  button { background:none; border:1px solid var(--line); color:var(--muted); border-radius:6px; padding:4px 10px; font:inherit; font-size:13px; cursor:pointer; }
+  svg { width:100%; height:auto; display:block; }
+  a { color:#ff8a97; }
+</style>
+<style>
+  ol.steps { padding-left:22px; margin:0; } ol.steps li { margin:6px 0; }
+  kbd { background:#2a1218; border:1px solid var(--line); border-radius:4px; padding:0 6px; font:inherit; font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="./">← План техніки і кошторис</a> · <a href="zyomka.html">Все для зйомки</a></nav>
+
+<header>
+  <div class="muted">REC · @zakadrom.london</div>
+  <h1>Монтаж у DaVinci Resolve</h1>
+  <div class="muted">Мультикамера з 3 камер і петличок DJI. Коротко, крок за кроком.</div>
+</header>
+
+<h2>1. На зйомці (щоб потім було легко)</h2>
+<div class="card"><ul style="margin:0; padding-left:18px">
+  <li><b>Формат на камерах:</b> 4K, 25p, <b>XAVC S 8-bit 4:2:0</b>. Безкоштовний Resolve на Windows погано тягне 10-bit 4:2:2 з Sony: гальмує або не відкриває.</li>
+  <li><b>Хлопок у долоні</b> на старті, щоб усі камери бачили. Буде запасною точкою для синхрону.</li>
+  <li>На петличках увімкни <b>внутрішній запис</b>. Це головний звук.</li>
+  <li>Камери не вимикай між темами: один довгий файл синхронізувати простіше, ніж десять коротких.</li>
+</ul></div>
+
+<h2>2. Мультикам-кліп</h2>
+<div class="card"><ol class="steps">
+  <li>Закинь у <b>Media Pool</b> відео з 3 камер і звук з усіх петличок.</li>
+  <li>Виділи все → права кнопка → <b>Create New Multicam Clip Using Selected Clips</b>.</li>
+  <li>Angle Sync: <b>Sound</b>. Resolve сам вирівняє все за звуком.</li>
+  <li>Права кнопка на кліпі → <b>Open in Timeline</b>. Перевір, що доріжки збігаються. Якщо ні, посунь камеру по хлопку.</li>
+</ol>
+<p class="muted" style="margin-bottom:0">Гайди: <a href="https://pixflow.net/blog/?p=94680">Pixflow</a> · <a href="https://motionarray.com/learn/davinci-resolve/davinci-resolve-multicam-editing/">Motion Array</a> · <a href="https://mixinglight.com/color-tutorial/multicam-gone-wrong-re-syncing-clips-in-davinci-resolve-14">як виправити збитий синхрон</a></p></div>
+
+<h2>3. Перемикання камер</h2>
+<div class="card"><ol class="steps">
+  <li>Поклади мультикам-кліп на таймлайн.</li>
+  <li>Над переглядачем вибери режим <b>Multicam</b>.</li>
+  <li>Запусти відтворення й натискай <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>. Камери перемикаються наживо.</li>
+  <li>Потім пройдись і підправ: реакції, сміх, загальний план на жартах.</li>
+</ol>
+<p class="muted" style="margin-bottom:0">Відео й мануали: <a href="https://amara.org/videos/q5SsvRQCEp7q/en/4717730">урок Blackmagic «Multicam Editing»</a> · <a href="https://www.redsharknews.com/tutorials/item/3939-resolve-editing-101-06-multicam-techniques?hs_amp=true">RedShark: Multicam techniques</a> · <a href="https://documents.blackmagicdesign.com/ae/UserManuals/DaVinci-Resolve-20-Editors-Guide.pdf">мануал Resolve 20 (PDF)</a></p></div>
+
+<h2>4. Автомонтаж (камера на того, хто говорить)</h2>
+<div class="card"><ul style="margin:0; padding-left:18px">
+  <li><b>AI Multicam SmartSwitch</b>: вбудований у Resolve 20+, сам перемикає камери за звуком і рухом губ. Може бути тільки в платній Studio (~£306 разово), тож перевір, чи є кнопка у твоїй версії. <a href="https://www.blackmagicdesign.com/media/partial/release/20250404-02">Blackmagic</a> · <a href="https://cined.com/davinci-resolve-20-released-with-handful-of-ai-assisted-features">CineD</a></li>
+  <li><b>AutoCut Podcast</b>: плагін, працює і з безкоштовним Resolve. Від ~$10/міс або ~$199 разово, 14 днів безкоштовно без картки. <a href="https://www.capterra.co.uk/software/1085607/AutoCut">Capterra</a></li>
+  <li>Порада: автомонтаж робить чорновик, ключові моменти доводиш руками.</li>
+</ul></div>
+
+<h2>5. Звук</h2>
+<div class="card"><ul style="margin:0; padding-left:18px">
+  <li>Звук з камер вимкни або прибери. Залиш <b>петлички, кожну на своїй доріжці</b>.</li>
+  <li>Вирівняй гучність людей між собою. Права кнопка на кліпах → <b>Normalize Audio Levels</b>.</li>
+  <li>Для YouTube цілься в <b>−14 LUFS</b>, щоб не було надто тихо чи надто гучно.</li>
+  <li>Пісню з караоке-мікшера клади окремою доріжкою під живий номер.</li>
+</ul></div>
+
+<h2>6. Заставка, титри, аутро</h2>
+<div class="card"><ul style="margin:0; padding-left:18px">
+  <li>Файли в папці <b>Desktop\YouTube За кадром\Заставка і техніка</b>: <i>Заставка</i>, <i>Нижні титри</i>, <i>Аутро</i>.</li>
+  <li>Нижні титри: файли <b>_alpha.mov</b> клади на доріжку <b>над</b> відео. Фон у них прозорий.</li>
+  <li>Заставка на початку, аутро останні 15 с. Кінцеві заставки YouTube (End screen) налаштовуєш у YouTube Studio на ці 15 с.</li>
+</ul></div>
+
+<h2>7. Експорт</h2>
+<div class="card"><ul style="margin:0; padding-left:18px">
+  <li>Вкладка <b>Deliver</b> → пресет <b>YouTube</b>.</li>
+  <li>2160p (4K), якщо знімав у 4K, або 1080p. Частота <b>25 fps</b>, як на зйомці.</li>
+  <li>Кліпи для TikTok і Reels: окремий таймлайн 1080×1920.</li>
+</ul></div>
+</main>
+</body>
+</html>
